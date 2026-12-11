@@ -1,15 +1,14 @@
 ---
-description: "The structure of Option: the Some and None union, OptionAsync for async operations, and utility types such as OptionMaybeAsync, InferSome, and OptionFor."
+description: Learn the shape of Some and None and how to represent an asynchronous lookup with OptionAsync.
 ---
 
 # Option type
 
-In this tutorial we will build a small profile lookup: given a user ID, we will find a user, read their optional profile, and produce a display name, handling every "maybe it's not there" along the way. Before we write any function, let's look at what an `Option` actually is.
+In this tutorial, you will use an `Option` to look up a user by ID and read the display name from their profile. The user, profile, or display name may be missing.
 
 ## What is an Option?
 
-An `Option` represents the outcome of a lookup that may come up empty.
-It is always one of two variants:
+An `Option` represents a value that may be missing. It has two variants:
 
 - `Some` means the lookup produced a value.
 - `None` means it produced nothing.
@@ -35,8 +34,7 @@ const none: Option.None = {
 };
 ```
 
-Because it is just an object, an `Option` can be logged, serialized to JSON, send freely between server and client or compared in tests as it is.
-In practice, we rarely write these objects by hand. The next chapter shows the functions that create them.
+You can log either object or compare it in a test. You can also serialize it to JSON if its value is serializable.
 
 ## The union type
 
@@ -55,19 +53,19 @@ const divide = (a: number, b: number): Option.Option<number> => {
 };
 ```
 
-A `None` never carries a value, so there is only one `None` type, and it is not generic.
+`None` has no value or type parameter.
 
 ## Why use an Option instead of nullish checks?
 
-### 1. One way to define missing value
+### Required properties can hold missing values
 
-In TypeScript we have multiple ways of defining a value that might be absent.
+This user type mixes optional properties with `null` and `undefined`:
 
 ```ts
 type User = { name: string | null; avatar?: string | null; age: number | undefined };
 ```
 
-With `Option` we can make this uniform:
+Make all three properties required and use an Option for each value:
 
 ```ts
 import { Option } from "byenull";
@@ -79,10 +77,9 @@ type User = {
 };
 ```
 
-### 2. Option composes
+### Later steps can depend on earlier values
 
-Options can be chained, collecting possible some types in a union automatically and skipping steps when a value is None.
-We'll learn more about piping and transforming in [Chaining Options](../transforming/chaining-options).
+In this pipeline, `andThen` and `map` call their callbacks only when the previous step returns `Some`. `unwrap` supplies the default if the result is `None`.
 
 ```ts
 import { Option } from "byenull";
@@ -117,7 +114,7 @@ const result = Option.pipe(
 
 ## Async Options
 
-An asynchronous `Option` is represented by `OptionAsync<T>`, which is simply an alias for `Promise<Option<T>>`:
+`OptionAsync<T>` is an alias for `Promise<Option<T>>`:
 
 ```ts
 import { Option } from "byenull";
@@ -133,4 +130,4 @@ const fetchUser = async (id: string): Promise<Option.Option<User>> => {
 // fetchUser('u123') is an OptionAsync<User>
 ```
 
-Every function in byenull accepts an `Option`, an `OptionAsync`, or either one. There are no separate `mapAsync`-style functions.
+Combinators such as `map` and `andThen` accept both `Option` and `OptionAsync`.

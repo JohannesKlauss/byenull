@@ -48,17 +48,17 @@ if (Option.isSome(article)) {
 }
 ```
 
-## Structure
+## Packages
 
-| Package                               | Version                                                                                                                                                                                           | Description          |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| [`byenull`](packages/byenull)         | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>         | Core package         |
-| [`byenull-testing`](packages/testing) | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull-testing.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a> | Testing matchers     |
-| [`byenull-oxlint`](packages/oxlint)   | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull-oxlint.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>  | Oxlint plugin/preset |
+| Package                               | Version                                                                                                                                                                                                           | Description              |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| [`byenull`](packages/byenull)         | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>                         | Core package             |
+| [`byenull-testing`](packages/testing) | <a href="https://www.npmjs.com/package/byenull-testing"><img alt="npm version: byenull-testing" src="https://img.shields.io/npm/v/byenull-testing.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a> | Testing matchers         |
+| [`byenull-oxlint`](packages/oxlint)   | <a href="https://www.npmjs.com/package/byenull-oxlint"><img alt="npm version: byenull-oxlint" src="https://img.shields.io/npm/v/byenull-oxlint.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>    | Oxlint plugin and preset |
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome. Use the [issues page](https://github.com/JohannesKlauss/byenull/issues) to report a problem or discuss a change.
+Use the [issues page](https://github.com/JohannesKlauss/byenull/issues) to report a problem or discuss a change.
 
 ## License
 
@@ -66,9 +66,9 @@ This project is licensed under the [MIT license](https://github.com/JohannesKlau
 
 ## Contact
 
-Johannes Klauss - [@JohannesKlauss](https://github.com/JohannesKlauss) - klauss.johannes@gmail.com
+Johannes Klauss, [@JohannesKlauss](https://github.com/JohannesKlauss), klauss.johannes@gmail.com
 
-Project Link: [https://github.com/JohannesKlauss/byenull](https://github.com/JohannesKlauss/byenull)
+[Project on GitHub](https://github.com/JohannesKlauss/byenull)
 
 ## Contributors
 

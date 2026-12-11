@@ -3,20 +3,18 @@ import { some } from "./functions/some";
 import type { Option } from "./option";
 
 /**
- * Creates a native Valibot field with a required Option output.
- * Missing, undefined, and null inputs become None through a native nullish
- * wrapper. The wrapper's default factory materializes omitted object entries;
- * it bypasses inner defaults, checks, and transformations for nullish input.
- * Present values are validated before wrapping with `some`. Nullish parsed
- * outputs become None; existing Options stay nested.
+ * Wraps a Valibot field so its output is a required Option.
+ * The nullish wrapper produces None for omitted fields, undefined, and null.
+ * For those inputs, Valibot skips the inner defaults, checks, and transforms.
+ * For present values, Valibot validates first and then passes the parsed value
+ * to `some`. Nullish outputs produce None and existing Options stay nested.
  *
- * Sync schemas stay sync. Async schemas require an async parent and parser,
- * such as `objectAsync` and `parseAsync`. Native issues, throws, and rejections
- * are not converted to None. Outer optional wrappers follow Valibot semantics.
- * Deliberately Promise-valued payload schemas are outside the tested contract.
+ * For async fields, use an async parent and parser such as `objectAsync` and
+ * `parseAsync`. Valibot handles validation issues, throws, and rejections.
+ * An outer optional wrapper can omit the field. Promise payloads are untested.
  *
  * @param inner - The schema for a present value.
- * @returns A mode-preserving native schema wrapping its non-nullish output.
+ * @returns A Valibot schema that returns an Option and preserves the inner schema's synchronous or asynchronous mode.
  * @example
  * ```ts
  * import * as v from "valibot";

@@ -7,11 +7,11 @@ import { isSome } from "./is-some";
 /**
  * Converts an {@link Option} or {@link OptionAsync} into a Result from
  * {@link https://github.com/praha-inc/byethrow | @praha/byethrow}.
- * A {@link Some} becomes a `Success`; a {@link None} becomes a `Failure` containing `err`.
+ * Returns a `Success` with the {@link Some} value or a `Failure` with the supplied `err` for {@link None}.
  *
  * @typeParam E - The error type for a `Failure`.
  *
- * @example Some Case
+ * @example Some input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -22,7 +22,7 @@ import { isSome } from "./is-some";
  * // { type: 'Success', value: 2 }
  * ```
  *
- * @example None Case
+ * @example None input
  * ```ts
  * import { Option } from 'byenull';
  *

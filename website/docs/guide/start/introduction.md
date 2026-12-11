@@ -1,12 +1,12 @@
 ---
-description: Learn how byenull represents absent values with Option, composes synchronous and asynchronous work, and converts to and from @praha/byethrow Results.
+description: Represent missing values with Option and use them in synchronous or asynchronous pipelines.
 ---
 
 # Introduction
 
-`byenull` is an `Option<T>` library for JavaScript and TypeScript. It is a companion to the excellent [`@praha/byethrow`](https://praha-inc.github.io/byethrow/), which provides the `Result<T, E>` type. Use byenull when a value may be absent and byethrow when a failure carries an error. Each library also works on its own.
+`byenull` provides an `Option<T>` type for JavaScript and TypeScript. An Option is either `Some`, which holds a value, or `None`, which represents a missing value.
 
-## At a glance
+## Look up a value
 
 JavaScript lookup APIs often return `undefined`. Optional chaining and a fallback handle a single lookup directly:
 
@@ -20,7 +20,7 @@ const user = findUser("u123");
 const name = user?.name ?? "Unknown";
 ```
 
-byenull makes the same possible absence explicit in the return type. A pipeline can then transform the value (if there is one) or supply a default without checking for null or undefined in every step:
+`Option.fn` wraps the lookup so it returns an Option. Pass that Option to `pipe` to read the name and supply a default:
 
 ```ts
 type User = { id: string; name: string };
@@ -38,34 +38,16 @@ const name = Option.pipe(
 // "Alice"
 ```
 
-The `map` callback does not run after None. `unwrap` returns the value inside Some or the supplied default for None. It does not throw when the Option is empty.
+`map` calls its callback only for `Some`. `unwrap` returns the value in `Some` or the default for `None`.
 
-## Features
+## How the API works
 
-- **Tree-shakable**: Every function is an independent export, so your bundle only includes what you use.
-- **Plain objects**: A `Object` is a plain object, not a class instance. It is easy to log, serialize, and debug.
-- **One API for sync and async**: Every function accepts both `Ooption<T>` and `Promise<Option<T>>`.
-- **Composable**: Build readable pipelines with `pipe` and combinators such as `map`, `andThen`, and `andThrough`.
-- **Interop**: Use `fromResult` and `toResult` to transform byethrow Results to Options and vice versa.
-- **Focused**: A small set of Option-centric functions, without aliases or confusing variants.
-- **Fully type-safe**: Every function is covered by type tests, so success and error types are inferred precisely.
+- Options are plain objects. You can serialize them to JSON if their values are serializable.
+- The package exports each operation separately so bundlers can remove unused functions.
+- Combinators such as `map`, `andThen`, and `orElse` accept an Option or a Promise of an Option.
 
 ## Option or Result
 
-Use _Option_ when there might be no value available at the end of a computation and you don't care about errors or failures. This suits array lookups, optional settings, nested optional values and other operations where absence needs no explanation.
+Use an Option when a missing value needs no explanation, such as a collection miss or an unset preference. Use a `Result<T, E>` from [`@praha/byethrow`](https://praha-inc.github.io/byethrow/) when the caller needs to act on an error. The libraries work independently. Use [`toResult` and `fromResult`](../how-to/converting-between-option-and-result) when code using one type calls code using the other.
 
-Use a _Result_ when the caller needs an error, a cause, or another failure detail to act upon. You can use `Option.toResult(error)` and `Option.fromResult` to turn a Option type into a Result and vice versa.
-
-## When to Use byenull
-
-byenull works best for values that might be absent as part of your application's normal behavior, such as:
-
-- **API/DB Return Values** can be null or undefined
-- **Optional settings** where you can define a default
-- **Collection lookups** that might return no value
-- **Optional sub objects** on your domain types (i.e. a User without an Avatar Image)
-- **Business rules** such as "missing Avatar image for User" or "the user has no permission"
-
-You don't need to wrap every possible null or undefined in an `Option`.
-DOM node lookups, one of operations and similar localized null checks can still be handled with the nullish coalescing operator.
-See [Option vs null and undefined](../explanation/option-vs-nullish) for where to draw that line.
+Use `?.` or `??` for a local check or default. See [Option vs null and undefined](../explanation/option-vs-nullish) for examples of lookups that benefit from an Option pipeline.

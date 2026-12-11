@@ -4,7 +4,7 @@ description: Chain Option-returning steps with andThen, including sequential loo
 
 # Chaining options
 
-`andThen` runs a step that returns another `Option`. It uses the returned Option directly, so dependent lookups and asynchronous steps can share one pipeline.
+Use `andThen` when a pipeline step returns an `Option` or `OptionAsync`.
 
 ## Chaining steps with `andThen`
 
@@ -32,11 +32,11 @@ const skipped = Option.pipe(
 // { type: 'None' }, the callback is not called
 ```
 
-Unlike `map`, `andThen` does not nest an Option returned by its callback. The returned Option becomes the input to the next step.
+The Option that the callback returns becomes the input to the next step. A `map` callback returning an Option would produce a nested Option.
 
 ## Chaining sequential lookups
 
-Use `andThen` when a later lookup needs a value from an earlier one. A missing user or team stops the rest of the chain:
+Use `andThen` when a later lookup needs a value from an earlier one. If the user or team lookup returns `None`, later value callbacks are skipped:
 
 ```ts
 import { Option } from "byenull";
@@ -65,7 +65,7 @@ const missing = Option.pipe(
 // { type: 'None' }, the team lookup is not called
 ```
 
-Each callback receives a plain value, not an Option. The pipeline handles the wrapping between steps.
+Each callback receives the value inside `Some`.
 
 ## Using asynchronous steps
 
@@ -91,6 +91,6 @@ const userName = await Option.pipe(
 
 The `fn` wrapper converts a nullish resolution or Promise rejection to `None`. Either outcome skips the following `map`. Await the pipeline once to get its final Option.
 
-For more on mixing synchronous and asynchronous work, see [How to mix sync and async Options](../../how-to/writing-async-pipelines) and [The sync/async model](../../explanation/sync-and-async).
+For more on mixing synchronous and asynchronous work, see [How to mix sync and async Options](../../how-to/writing-async-pipelines) and [Sync and async Options](../../explanation/sync-and-async).
 
-`andThen` does not recover from a `None`. To continue with a fallback Option, use [`orElse`](./recovering-options).
+To continue with a fallback Option after `None`, use [`orElse`](./recovering-options).

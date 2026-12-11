@@ -14,9 +14,9 @@
 
 ## Introduction
 
-`byenull` provides an Option type for JavaScript and TypeScript. It represents a value as `Some` or `None` and includes functions for creating, transforming, and checking Option values.
+`byenull` provides an Option type for JavaScript and TypeScript. A `Some` holds a value. A `None` represents a missing value.
 
-It complements [@praha-inc/byethrow](https://github.com/praha-inc/byethrow), follows its API design, and includes helpers for converting between Option and Result types. You can use `byenull` with `byethrow` or on its own.
+Use `byenull` on its own or with [`@praha/byethrow`](https://github.com/praha-inc/byethrow). Both libraries use the same pipeline conventions. Use `toResult` and `fromResult` to convert between their types.
 
 ## Quick example
 
@@ -48,17 +48,17 @@ if (Option.isSome(article)) {
 }
 ```
 
-## Structure
+## Packages
 
-| Package                                                                                   | Version                                                                                                                                                                                           | Description          |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| [`byenull`](https://github.com/JohannesKlauss/byenull/tree/main/packages/byenull)         | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>         | Core package         |
-| [`byenull-testing`](https://github.com/JohannesKlauss/byenull/tree/main/packages/testing) | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull-testing.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a> | Testing matchers     |
-| [`byenull-oxlint`](https://github.com/JohannesKlauss/byenull/tree/main/packages/oxlint)   | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull-oxlint.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>  | Oxlint plugin/preset |
+| Package                                                                                   | Version                                                                                                                                                                                                           | Description              |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| [`byenull`](https://github.com/JohannesKlauss/byenull/tree/main/packages/byenull)         | <a href="https://www.npmjs.com/package/byenull"><img alt="npm version: byenull" src="https://img.shields.io/npm/v/byenull.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>                         | Core package             |
+| [`byenull-testing`](https://github.com/JohannesKlauss/byenull/tree/main/packages/testing) | <a href="https://www.npmjs.com/package/byenull-testing"><img alt="npm version: byenull-testing" src="https://img.shields.io/npm/v/byenull-testing.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a> | Testing matchers         |
+| [`byenull-oxlint`](https://github.com/JohannesKlauss/byenull/tree/main/packages/oxlint)   | <a href="https://www.npmjs.com/package/byenull-oxlint"><img alt="npm version: byenull-oxlint" src="https://img.shields.io/npm/v/byenull-oxlint.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>    | Oxlint plugin and preset |
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome. Use the [issues page](https://github.com/JohannesKlauss/byenull/issues) to report a problem or discuss a change.
+Use the [issues page](https://github.com/JohannesKlauss/byenull/issues) to report a problem or discuss a change.
 
 ## License
 
@@ -66,9 +66,9 @@ This project is licensed under the [MIT license](https://github.com/JohannesKlau
 
 ## Contact
 
-Johannes Klauss - [@JohannesKlauss](https://github.com/JohannesKlauss) - klauss.johannes@gmail.com
+Johannes Klauss, [@JohannesKlauss](https://github.com/JohannesKlauss), klauss.johannes@gmail.com
 
-Project Link: [https://github.com/JohannesKlauss/byenull](https://github.com/JohannesKlauss/byenull)
+[Project on GitHub](https://github.com/JohannesKlauss/byenull)
 
 ## Contributors
 

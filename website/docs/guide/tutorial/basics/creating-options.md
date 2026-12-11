@@ -4,7 +4,7 @@ description: Creating Options with some and none, wrapping nullable-returning fu
 
 # Creating Options
 
-Now that we know what an `Option` looks like, let's create them with the library's helper functions and point our user lookup at the directory from the last chapter.
+Use `some` and `none` to create Options. Use `fn` and `maybe` to wrap the results of existing lookups.
 
 ## Creating a Some with `some`
 
@@ -17,7 +17,7 @@ const option = Option.some(42);
 // { type: 'Some', value: 42 }
 ```
 
-`some` also normalizes: passing `null` or `undefined` returns a `None`, so a `Some` always holds a real value:
+`some` returns `None` for `null` or `undefined`:
 
 ```ts
 import { Option } from "byenull";
@@ -29,7 +29,7 @@ Option.some(undefined);
 // { type: 'None' }
 ```
 
-This makes `some` handy at the edge of our code, where nullable values arrive from the outside:
+Use `some` to wrap a nullable value before passing it to an Option pipeline:
 
 ```ts
 import { Option } from "byenull";
@@ -56,7 +56,7 @@ const option = Option.none();
 
 ## Returning Options from functions
 
-The most common way to use `some` and `none` is to return them from our own functions, in place of `null` or `undefined`:
+Here the lookup returns `Some` for a matching user and `None` for a miss:
 
 ```ts
 import { Option } from "byenull";
@@ -80,7 +80,7 @@ findUser("u404", [{ id: "u1", name: "Alice" }]);
 
 ## Wrapping lookups with `fn`
 
-Writing the `if` by hand gets repetitive. `fn` wraps a function that may return a nullish value, so the wrapping happens once:
+Wrap the same lookup with `fn` to convert the `undefined` from `find` to `None`:
 
 ```ts
 import { Option } from "byenull";
@@ -110,12 +110,12 @@ findProfile("u2", profiles);
 The wrapped function keeps its parameters, and its nullish results become `None`.
 
 :::info
-`fn` converts nullish _return values_. If the wrapped function throws synchronously, the throw still propagates. See [Design Principles](../../explanation/design-principles) for why.
+`fn` converts nullish _return values_. If the wrapped function throws synchronously, the throw still propagates. See [Design principles](../../explanation/design-principles) for why.
 :::
 
 ## Running a lookup immediately with `maybe`
 
-`maybe` runs a thunk, a function with no parameters, and wraps its result:
+`maybe` calls a function with no arguments and wraps its result:
 
 ```ts
 import { Option } from "byenull";
@@ -124,11 +124,11 @@ const theme = Option.maybe(() => document.querySelector('meta[name="theme-color"
 // Some<HTMLMetaElement> or None
 ```
 
-Use `maybe` when there is nothing to pass, and `fn` when there is.
+Use `fn` to create a reusable function. Use `maybe` to run the lookup now.
 
 ## Async wrappers
 
-Both `fn` and `maybe` handle asynchronous functions: the result becomes an `OptionAsync`, and a rejected promise becomes a `None`:
+When the function returns a Promise, `fn` and `maybe` produce an `OptionAsync`. A rejection resolves to `None`:
 
 ```ts
 import { Option } from "byenull";

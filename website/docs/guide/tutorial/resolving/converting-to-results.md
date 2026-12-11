@@ -25,8 +25,6 @@ const failure = Option.pipe(missing, Option.toResult(new Error("User not found")
 // { type: 'Failure', error: Error('User not found') }
 ```
 
-The Option does not contain an error, so the caller must provide one at the conversion point.
-
 ## Continuing with Result combinators
 
 Once absence becomes a failure, continue with byethrow's combinators. A missing user skips the following `Result.map`:
@@ -53,7 +51,7 @@ displayName("u404"); // { type: 'Failure', error: Error('User not found: u404') 
 
 ## Converting a Result to an Option
 
-`fromResult` converts a `Success` to a `Some` and a `Failure` to a `None`. It discards the Failure error:
+`fromResult` wraps a `Success` value with `some`. It returns `None` for a nullish value or a `Failure` and discards any error:
 
 ```ts
 import { Option } from "byenull";
@@ -85,4 +83,4 @@ const option = await Option.fromResult(Promise.resolve(Result.fail("No value")))
 // { type: 'None' }
 ```
 
-Convert where absence changes meaning. [Option vs Result](../../explanation/option-vs-result) explains how to choose the type, and [How to convert between Option and Result](../../how-to/converting-between-option-and-result) collects boundary patterns.
+See [Option vs Result](../../explanation/option-vs-result) for when to use each type and [How to convert between Option and Result](../../how-to/converting-between-option-and-result) for more examples.

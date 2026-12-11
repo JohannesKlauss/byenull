@@ -1,10 +1,10 @@
 ---
-description: "Checking Options with isSome, isNone, and isOption: narrowing the type so value access is safe, and verifying unknown values."
+description: Use isSome and isNone to narrow an Option and isOption to check the shape of an unknown value.
 ---
 
 # Checking Options
 
-How can we look inside the actual value of an Option? Because an `Option` is a discriminated union, checking the `type` with a type guard narrows the type so `value` is available without a cast.
+TypeScript uses the `type` property to distinguish `Some` from `None`. Call `isSome` or `isNone` to narrow an Option before reading `value`.
 
 ## Checking for a Some with `isSome`
 
@@ -37,7 +37,7 @@ Inside the `if` branch, TypeScript knows the Option is a `Some`, so `user.value`
 
 ## Checking for a None with `isNone`
 
-`isNone` is the flip side of the coin. It narrows to the variant without a value:
+`isNone` returns `true` for `None` and narrows the type in that branch:
 
 ```ts
 import { Option } from "byenull";
@@ -53,9 +53,9 @@ if (Option.isNone(user)) {
 }
 ```
 
-## Both guards work on our project
+## Check a user and profile lookup
 
-Let's combine the guards to render a profile, the first place our lookup produces something visible:
+Use both guards to choose a display name. Return "Guest" if the user is missing. If the user exists, use the profile display name when available and the user name otherwise:
 
 ```ts
 import { Option } from "byenull";
@@ -92,5 +92,8 @@ displayName("u2"); // 'Bob', no profile, falls back to the name
 displayName("u404"); // 'Guest', no user at all
 ```
 
-This works, but the code is messy: multiple `if` blocks that guard execution, nested lookups, and the absence-handling are mixed into the happy path. It's hard to read what the logic of the function is.
-The next chapters will replace this imperative code block with a single composed pipeline.
+The [next chapter](../transforming/pipe-basics) shows how to compose these lookups in a pipeline.
+
+## Check an unknown value with `isOption`
+
+`isOption` checks whether a value has the shape of `Some` or `None`. If a `Some` came from an external source, validate its payload before using it as a specific type. See [Design principles](../../explanation/design-principles#constructors-normalize-nullish-values).

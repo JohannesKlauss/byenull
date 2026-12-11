@@ -4,14 +4,13 @@ import { none } from "./none";
 import { some } from "./some";
 
 /**
- * Wraps a function and returns a new function that returns an {@link Option} or {@link OptionAsync}.
+ * Returns a function that takes the same arguments and wraps the result in an {@link Option} or {@link OptionAsync}.
  *
- * Nullish values and Promise rejections produce {@link None}; synchronous throws are not captured.
+ * Nullish return values and Promise rejections produce {@link None}. Synchronous throws propagate.
  *
  * @typeParam F - The function type to wrap.
- * @returns A new function that returns an {@link Option} or {@link OptionAsync}.
  *
- * @example Synchronous Function
+ * @example Synchronous function
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -25,7 +24,7 @@ import { some } from "./some";
  * // { type: 'Some', value: { id: 'u1', name: 'Alice' } }
  * ```
  *
- * @example Asynchronous Function
+ * @example Asynchronous function
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -40,7 +39,7 @@ import { some } from "./some";
  * // { type: 'Some', value: { id: 'u1', name: 'Alice' } }
  * ```
  *
- * @see {@link maybe} - For wrapping a thunk that takes no parameters.
+ * @see {@link maybe} - Call a function immediately and wrap its result.
  *
  * @category Creators
  */

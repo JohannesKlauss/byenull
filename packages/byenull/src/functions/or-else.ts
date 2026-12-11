@@ -3,13 +3,12 @@ import type { InferSome, Option, OptionFor, OptionMaybeAsync } from "../option";
 import { isSome } from "./is-some";
 
 /**
- * Chains a fallback computation for an {@link Option} or {@link OptionAsync}.
- * If the input is a {@link Some}, it is returned unchanged.
- * Otherwise, the provided function is called, and its result is returned as-is.
+ * Calls the fallback function for {@link None} and returns its Option.
+ * For {@link Some}, it skips the fallback and returns the input.
  *
  * @typeParam F - The fallback function type.
  *
- * @example None Case
+ * @example None input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -20,7 +19,7 @@ import { isSome } from "./is-some";
  * // { type: 'Some', value: 'default' }
  * ```
  *
- * @example Some Case (fn is never called)
+ * @example Some input skips the callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -32,7 +31,7 @@ import { isSome } from "./is-some";
  * ```
  *
  * @see {@link unwrap} - For returning a plain value instead of a fallback Option.
- * @see {@link pipe} - It is recommended to use this function with the {@link pipe} function for better readability and composability.
+ * @see {@link pipe}
  *
  * @category Combinators
  */

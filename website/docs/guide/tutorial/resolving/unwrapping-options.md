@@ -4,7 +4,7 @@ description: Extract a plain value from an Option with unwrap, provide a default
 
 # Unwrapping options
 
-Code outside an Option pipeline usually needs a plain value. `unwrap` returns the value inside a `Some` or a supplied default for a `None`.
+`unwrap` returns the value in `Some` or the supplied default for `None`.
 
 ## Extracting values with `unwrap`
 
@@ -20,8 +20,6 @@ const empty: Option.Option<number> = Option.none();
 const fallback = Option.pipe(empty, Option.unwrap(0));
 // 0
 ```
-
-A `None` never causes `unwrap` to throw. It always returns the default.
 
 ## Choosing the default type
 
@@ -86,6 +84,6 @@ const value = await Option.pipe(
 
 ## Where to unwrap
 
-Unwrap at application boundaries, such as when rendering a response or returning a value from a CLI command. Keep the Option while more `map`, `andThen`, or `orElse` steps need to run.
+Keep the Option while more Option steps need to run. Call `unwrap` when you need the value, for example to render it in a response.
 
-A default says that absence is acceptable. If a missing value must be handled as an error, [convert the Option to a Result](./converting-to-results) instead of hiding it with a default. [Option vs null and undefined](../../explanation/option-vs-nullish) discusses when plain nullish handling is clearer.
+If the caller needs to handle a missing value as an error, [convert the Option to a Result](./converting-to-results). [Option vs null and undefined](../../explanation/option-vs-nullish) discusses when plain nullish handling is clearer.

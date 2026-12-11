@@ -3,16 +3,13 @@ import type { InferSome, Option, OptionFor, OptionMaybeAsync } from "../option";
 import { isSome } from "./is-some";
 
 /**
- * Executes a side effect function when an {@link Option} or {@link OptionAsync} is a {@link None},
- * without modifying the original option. This is useful for debugging, logging, or performing
- * other side effects while maintaining the original value.
- *
- * If the input is a {@link Some}, the provided function is never called and the option is returned unchanged.
+ * Calls the callback with no arguments for {@link None}. It skips the callback for {@link Some}.
+ * Returns the original Option after the callback completes.
  *
  * @typeParam F - The side effect function to execute on a {@link None}.
  * @typeParam O - The input {@link Option} or {@link OptionAsync}.
  *
- * @example None Case
+ * @example None input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -24,7 +21,7 @@ import { isSome } from "./is-some";
  * // Option: { type: 'None' }
  * ```
  *
- * @example Some Case (fn is never called)
+ * @example Some input skips the callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -36,7 +33,7 @@ import { isSome } from "./is-some";
  * // Option: { type: 'Some', value: 42 }
  * ```
  *
- * @example Asynchronous Side Effect
+ * @example Asynchronous side effect
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -50,7 +47,7 @@ import { isSome } from "./is-some";
  * ```
  *
  * @see {@link inspect} - For inspecting a {@link Some} instead.
- * @see {@link pipe} - It is recommended to use this function with the {@link pipe} function for better readability and composability.
+ * @see {@link pipe}
  *
  * @category Combinators
  */

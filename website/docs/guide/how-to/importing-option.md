@@ -4,11 +4,11 @@ description: The two import styles of byenull, the Option namespace and the O sh
 
 # How to choose an import style
 
-To keep your codebase readable and easy to search, pick one of byenull's two import styles and use it everywhere. Both expose exactly the same functions, and both fully support tree-shaking, so the choice is purely a matter of style.
+Import either `Option` or `O` from `byenull`. Both namespaces expose the same functions and support tree shaking.
 
-## Use `Option` for explicit code
+## Use the `Option` namespace
 
-If you want every line to say where its functions come from, import the `Option` namespace:
+The other guides use `Option`:
 
 ```ts
 import { Option } from "byenull";
@@ -25,9 +25,9 @@ const option = Option.pipe(
 );
 ```
 
-## Use `O` for compact pipelines
+## Use the `O` alias
 
-If you prefer fewer keystrokes, import the `O` alias:
+Import `O` for a shorter name:
 
 ```ts
 import { O } from "byenull";
@@ -44,15 +44,12 @@ const option = O.pipe(
 );
 ```
 
-The examples in this documentation use `Option`, but everything works the same with `O`.
-
 ## Keep one style per codebase
 
-To avoid inconsistent, hard-to-search code, do not mix the two styles. If a file mixes them, split the imports:
+If a file uses both names, keep one import and rename references to use it:
 
 ```ts
 // @filename: mixed.ts
-// ❌ Mixing both styles
 import { Option, O } from "byenull";
 
 const findUser = Option.fn((id: string) => ({ id, name: "Alice" }));
@@ -62,7 +59,6 @@ const option = O.pipe(
 );
 // ---cut-before---
 // @filename: consistent.ts
-// ✅ One style throughout
 import { Option } from "byenull";
 
 const findUser = Option.fn((id: string) => ({ id, name: "Alice" }));
@@ -72,4 +68,4 @@ const option = Option.pipe(
 );
 ```
 
-If an existing codebase already uses both, standardize on `Option`, the easier one for newcomers to search for, and migrate `O` usages file by file.
+The [`byenull/consistent-namespace` rule](https://github.com/JohannesKlauss/byenull/tree/main/packages/oxlint#byenullconsistent-namespace) can enforce the chosen namespace.
