@@ -1,10 +1,10 @@
 ---
-description: How Option.pipe chains operations from top to bottom instead of nested calls or intermediate variables, how a None short-circuits a pipeline, and how async steps are handled.
+description: Use Option.pipe to compose a profile lookup and run synchronous and asynchronous Option steps.
 ---
 
 # Pipe basics
 
-In this chapter we will rewire our profile lookup as a pipeline. `pipe` is the heart of byenull: it connects multiple operations into a single, readable flow that runs from top to bottom.
+Use `pipe` to look up a user, find their profile, and read the display name.
 
 ## What is `pipe`?
 
@@ -23,10 +23,10 @@ const result = Option.pipe(
 // 'Result: 12'
 ```
 
-`pipe` is a general utility. It works with any unary functions, not just byenull's.
+`pipe` accepts any functions that take one argument.
 
 :::info
-Since byenull is designed to interop with [`@praha/byethrow`](https://praha-inc.github.io/byethrow/), we can use `Result.pipe` everywhere we use `Option.pipe`. In fact, they are exactly the same functions. It's recommended to use either one exclusively.
+`Option.pipe` and `Result.pipe` from [`@praha/byethrow`](https://praha-inc.github.io/byethrow/) both pass each function's return value to the next function. You can use either in an Option or Result pipeline.
 :::
 
 ## Why use `pipe`?
@@ -38,24 +38,22 @@ declare const addOne: (x: number) => number;
 declare const double: (x: number) => number;
 declare const format: (x: number) => string;
 // ---cut-before---
-// ❌ Hard to read: inside out
 const result = format(double(addOne(5)));
 ```
 
-Or we introduce intermediate variables, which is verbose:
+Intermediate variables put the steps in execution order:
 
 ```ts
 declare const addOne: (x: number) => number;
 declare const double: (x: number) => number;
 declare const format: (x: number) => string;
 // ---cut-before---
-// ❌ Verbose: too many variables
 const step1 = addOne(5);
 const step2 = double(step1);
 const result = format(step2);
 ```
 
-With `pipe`, the steps are listed in the order they run:
+`pipe` lists the steps in the same order:
 
 ```ts
 declare const addOne: (x: number) => number;
@@ -64,14 +62,12 @@ declare const format: (x: number) => string;
 // ---cut-before---
 import { Option } from "byenull";
 
-// ✅ Clear: top to bottom
 const result = Option.pipe(5, addOne, double, format);
 ```
 
 ## Using `pipe` with Options
 
-The real power shows when the value is an `Option`.
-Functions such as `Option.map` are curried: calling them with a callback returns a function that takes an Option, exactly what `pipe` expects:
+Calling `Option.map` with a callback returns a function that takes an Option. Pass that function to `pipe` as a step:
 
 ```ts
 import { Option } from "byenull";
@@ -90,10 +86,9 @@ const option = Option.pipe(
 // { type: 'Some', value: 'Alice' }
 ```
 
-### A None short-circuits the pipeline
+### Value callbacks skip `None`
 
-Each function only runs its callback when there is a value to work with.
-Once a step comes up empty, the following value-side steps are skipped and the `None` flows straight to the end:
+`map` and `andThen` return `None` without calling their callbacks when they receive `None`:
 
 ```ts
 import { Option } from "byenull";
@@ -107,14 +102,11 @@ const option = Option.pipe(
 // { type: 'None' }
 ```
 
-This is why we don't need to check for absence after every step. The checking from the last chapter happens once, inside the pipeline.
+A later `orElse` can supply another Option, and `unwrap` can supply a plain default.
 
-Notice how we got rid of if guards, nullish checks and early returns. With piping and Option, our functions can focus on the happy path and showing the business logic.
-We show the intent of what is supposed to happen, and we skip the steps that cannot happen if a value is missing.
+## Look up a display name
 
-## Our project as a pipeline
-
-Here is our `displayName` function, rebuilt as a pipeline:
+This version of `displayName` returns "unknown" if the user, profile, or display name is missing:
 
 ```ts
 import { Option } from "byenull";
@@ -148,12 +140,9 @@ displayName("u2"); // 'unknown', no profile
 displayName("u404"); // 'unknown', no user
 ```
 
-Every step is one line, absence flows through automatically, and the fallback lives at the very end.
+## Run an asynchronous lookup
 
-## Async Steps
-
-If any step returns a `Promise`, the rest of the pipeline runs asynchronously and `pipe` returns a `Promise`.
-We only have to `await` the pipe call itself:
+When `andThen` returns a Promise of an Option, the next `map` waits for it before calling its callback. Await the pipeline once to get the final Option:
 
 ```ts
 import { Option } from "byenull";

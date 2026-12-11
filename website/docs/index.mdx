@@ -10,11 +10,12 @@ import { InstallTabs } from "../theme/components/InstallTabs";
   <div className="landing-inner">
     <section className="landing-hero">
       <div className="hero-copy">
-        <h1>
-          Make absence
-          <span>explicit.</span>
-        </h1>
-        <p>An Option type for values that may not exist.</p>
+        {
+          <h1>
+            An Option type for <span>JavaScript and TypeScript</span>
+          </h1>
+        }
+        <p>Look up a value, transform it when present, and supply a default when it is missing.</p>
         <div className="hero-actions">
           <a className="primary-action" href="/guide/start/introduction">
             Read the guide
@@ -44,69 +45,62 @@ import { InstallTabs } from "../theme/components/InstallTabs";
         </pre>
       </div>
     </section>
-    <div className="landing-rule">
-      <span>THE BASICS</span>
-      <span>01 / OPTION</span>
-    </div>
     <section className="intro-grid">
       <div>
-        <div className="section-label">A SMALL, EXPLICIT TYPE</div>
-        <h2>
-          Values may be missing.
-          <br />
-          <span>Make that visible.</span>
-        </h2>
+        <h2>Some and None</h2>
       </div>
-      <p>
-        An <code>Option</code> is either <code>Some</code>, containing a value, or <code>None</code>
-        . Transform the value when it exists; let absence pass through when it doesn’t.
-      </p>
+      {
+        <p>
+          A <code>Some</code> holds a value. A <code>None</code> represents a missing value.
+        </p>
+      }
     </section>
     <section className="feature-grid">
       <article>
         <div className="feature-icon">{"{ }"}</div>
         <h3>Plain objects</h3>
-        <p>
-          Options are data, not class instances. Inspect, serialize, and pass them around like
-          ordinary JavaScript objects.
-        </p>
+        {
+          <p>
+            Inspect Options in a debugger or compare them in tests. Serialize them to JSON when
+            their values are serializable.
+          </p>
+        }
         <code>{'{ type: "Some", value: 42 }'}</code>
       </article>
       <article>
         <div className="feature-icon">&gt;_</div>
-        <h3>Composable operations</h3>
-        <p>
-          Use <code>map</code>, <code>andThen</code>, and <code>orElse</code> in a pipeline. A None
-          skips the remaining value transformations.
-        </p>
+        <h3>Pipelines</h3>
+        {
+          <p>
+            <code>map</code> and <code>andThen</code> run their callbacks only for <code>Some</code>
+            . Use <code>orElse</code> to supply a fallback Option for <code>None</code>.
+          </p>
+        }
         <a href="/guide/tutorial/transforming/pipe-basics">Explore pipelines</a>
       </article>
       <article>
         <div className="feature-icon">~</div>
         <h3>Sync and async</h3>
-        <p>
-          Use the same operations with Options and promises of Options. Await the result when your
-          pipeline is asynchronous.
-        </p>
+        {
+          <p>
+            Use the same combinators with Options and Promises of Options. Await the result when
+            your pipeline is asynchronous.
+          </p>
+        }
         <a href="/guide/explanation/sync-and-async">How async works</a>
       </article>
     </section>
-    <div className="landing-rule">
-      <span>INTEROPERABILITY</span>
-      <span>02 / RESULT</span>
-    </div>
     <section className="companion">
       <div>
-        <div className="section-label">OPTION + RESULT</div>
-        <h2>
-          A companion to <span>byethrow.</span>
-        </h2>
-        <p>
-          byenull follows the API design of{" "}
-          <a href="https://praha-inc.github.io/byethrow/">byethrow</a> and provides conversions
-          between Option and Result. The libraries have different authors; byenull is independently
-          maintained and works on its own.
-        </p>
+        <h2>Convert between Option and Result</h2>
+        {
+          <p>
+            byenull follows the API design of{" "}
+            <a href="https://praha-inc.github.io/byethrow/">byethrow</a>. Use <code>toResult</code>{" "}
+            to supply an error for <code>None</code>. Use <code>fromResult</code> to turn a failure
+            into <code>None</code>. The libraries work independently.
+          </p>
+        }
         <a className="text-link" href="/guide/how-to/converting-between-option-and-result">
           Read the conversion guide
         </a>
@@ -131,9 +125,7 @@ import { InstallTabs } from "../theme/components/InstallTabs";
     </section>
     <section className="bottom-cta">
       <div>
-        <div className="section-label">GET STARTED</div>
-        <h2>Start with an Option.</h2>
-        <p>Install the package, then follow the guide to your first pipeline.</p>
+        <h2>Run your first Option pipeline</h2>
       </div>
       <div className="hero-actions">
         <a className="primary-action" href="/guide/start/quick">

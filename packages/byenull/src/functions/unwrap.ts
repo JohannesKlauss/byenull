@@ -5,12 +5,12 @@ import { isSome } from "./is-some";
 type Unwrapped<O, D, V = InferSome<O>> = O extends Promise<any> ? Promise<Awaited<V | D>> : V | D;
 
 /**
- * Extracts the value from an {@link Option} or {@link OptionAsync}.
- * If the input is a {@link None}, the default value is returned.
+ * Returns the {@link Some} value or the supplied default for {@link None}.
+ * For an {@link OptionAsync}, it returns a Promise for the value or default.
  *
  * @typeParam D - The default value type.
  *
- * @example Some Case
+ * @example Some input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -21,7 +21,7 @@ type Unwrapped<O, D, V = InferSome<O>> = O extends Promise<any> ? Promise<Awaite
  * // 2
  * ```
  *
- * @example None Case
+ * @example None input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -34,7 +34,7 @@ type Unwrapped<O, D, V = InferSome<O>> = O extends Promise<any> ? Promise<Awaite
  * // 0
  * ```
  *
- * @example Nullish Default
+ * @example Nullish default
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -45,7 +45,7 @@ type Unwrapped<O, D, V = InferSome<O>> = O extends Promise<any> ? Promise<Awaite
  * ```
  *
  * @see {@link orElse} - For recovering with a fallback Option instead of a plain value.
- * @see {@link pipe} - It is recommended to use this function with the {@link pipe} function for better readability and composability.
+ * @see {@link pipe}
  *
  * @category Unwraps
  */

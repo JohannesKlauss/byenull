@@ -26,7 +26,7 @@ const unchanged = Option.pipe(
 // { type: 'Some', value: 'value' }, the fallback is not called
 ```
 
-The fallback must be an `Option` or `OptionAsync`, not a plain value.
+The fallback function must return an `Option` or `OptionAsync`.
 
 ## Trying fallback sources
 
@@ -49,7 +49,7 @@ const theme = Option.pipe(
 // { type: 'Some', value: 'LIGHT' }
 ```
 
-Only the missing cache entry triggers `orElse`. If the cache contains a theme, `readDefault` is not called.
+`orElse` calls `readDefault` only when the cache has no theme.
 
 ## Using asynchronous fallbacks
 
@@ -66,10 +66,8 @@ const theme = await Option.pipe(
 // { type: 'Some', value: 'DARK' }
 ```
 
-Here `maybe` wraps the asynchronous fallback. A nullish resolution or Promise rejection would become `None`.
+Here `maybe` turns a nullish fallback value or a Promise rejection into `None`.
 
 ## Choosing between `orElse` and `unwrap`
 
-`orElse` recovers with another Option and keeps the pipeline open. `unwrap` recovers with a plain default value and ends the pipeline. It never throws for a `None`.
-
-Use `orElse` while more Option steps remain to be available. Use [`unwrap`](../resolving/unwrapping-options) when the caller needs a plain value.
+Use `orElse` when later steps need an Option. Use [`unwrap`](../resolving/unwrapping-options) when the caller needs the value or a default.

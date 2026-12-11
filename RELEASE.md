@@ -1,7 +1,7 @@
 # Releasing
 
 The three public packages are versioned independently with Changesets. The
-website and root workspace are private and are not published.
+website and root workspace are private.
 
 Before the first release, verify that the npm names `byenull`,
 `byenull-testing`, and `byenull-oxlint` are available to the publishing account.
@@ -11,11 +11,11 @@ instructions for creating a trusted publisher before the initial publish, or
 publish the first versions locally with an authorized npm account and then
 configure trusted publishing. See [npm's trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/).
 
-To release the current initial versions, merge the release preparation to
-`main`, then run the **Publish packages** workflow on `main` from GitHub Actions.
-It tests and builds the packages, publishes versions absent from npm, and pushes
+To publish the first versions through GitHub Actions, merge the release changes
+into `main` and run the **Publish packages** workflow on `main`.
+It builds and tests the packages, publishes versions absent from npm, and pushes
 the resulting package tags. The workflow requires Actions to have permission to
-write repository contents. It does not publish automatically on push.
+write repository contents. Run it manually to publish.
 
 For later releases:
 
@@ -25,10 +25,10 @@ For later releases:
    versions, internal peer ranges, and changelogs. Commit and merge the result
    to `main` after review.
 3. Run the **Publish packages** workflow on `main`. If publication fails partway
-   through, inspect npm and the workflow log before rerunning it; published
-   versions cannot be replaced.
+   through, check which versions npm already has and review the workflow log
+   before rerunning it. npm forbids replacing a published version.
 
 For a local first publish, run `pnpm test`, `pnpm build`, and `pnpm release`
 from a clean checkout authenticated to npm, then push the generated tags with
-`git push --follow-tags`. Use pnpm/Changesets to publish: it resolves workspace
-peer dependency ranges in the published manifests.
+`git push --follow-tags`. Publish through pnpm and Changesets so the published manifests contain resolved
+workspace peer dependency ranges.

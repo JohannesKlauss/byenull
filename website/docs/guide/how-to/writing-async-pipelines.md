@@ -1,14 +1,14 @@
 ---
-description: "How to mix synchronous and asynchronous Options in one pipeline: wrap async APIs with fn, let andThen carry the Promise, and await the final result."
+description: Wrap asynchronous lookups with fn, run them with andThen, and await the pipeline result.
 ---
 
 # How to mix sync and async Options
 
-To build a pipeline that calls both synchronous and asynchronous code, keep one rule: write every step the same way, and `await` the result once at the end. Every byenull function accepts an `Option`, a `Promise` of an `Option`, or returns one, so a single async step makes the whole pipeline asynchronous and nothing else in your code changes.
+Combinators such as `map`, `andThen`, and `orElse` accept Options and Promises of Options. If a step returns a Promise, the next combinator waits for it. Await the pipeline to read the final value.
 
 ## Call an async API inside a pipeline
 
-To bring an asynchronous operation into a pipeline, wrap it with `fn` and chain it with `andThen`. The step after it receives the resolved value:
+Wrap the asynchronous lookup with `fn` and pass it to `andThen`. The next `map` waits for the lookup and calls its callback if it receives `Some`:
 
 ```ts
 import { Option } from "byenull";
@@ -34,7 +34,7 @@ const avatarUrl = await Option.pipe(
 
 ## Start a pipeline from a Promise
 
-If your input is already a `Promise<Option<T>>`, for example an `OptionAsync` produced elsewhere, pass it as the first argument of `pipe` and `await` the result:
+Pass an `OptionAsync<T>` as the first argument to `pipe` and await the result:
 
 ```ts
 import { Option } from "byenull";
@@ -55,7 +55,7 @@ const config = await Option.pipe(
 
 ## Recover asynchronously
 
-To provide a fallback that is itself asynchronous, give `orElse` a thunk that returns an `OptionAsync`:
+Pass `orElse` a fallback function that returns an `OptionAsync`:
 
 ```ts
 import { Option } from "byenull";
@@ -74,7 +74,7 @@ const value = await Option.pipe(
 
 ## Unwrap an asynchronous Option
 
-`unwrap` returns a `Promise` when its input is asynchronous, so `await` the call, or leave the `Promise` and continue in async code:
+With an `OptionAsync` input, `unwrap` returns a Promise for the value or default:
 
 ```ts
 import { Option } from "byenull";
@@ -83,9 +83,9 @@ const value = await Option.unwrap(0)(Promise.resolve(Option.some(42)));
 // 42
 ```
 
-## When you don't know whether a value is async
+## Handle a mixed input type
 
-If a value's type is `OptionMaybeAsync<T>`, sometimes an `Option` and sometimes a `Promise` of one, the same functions still apply, and the result reflects both possibilities:
+`OptionMaybeAsync<T>` can be an Option or a Promise of an Option. Combinators accept either form:
 
 ```ts
 import { Option } from "byenull";
@@ -96,4 +96,4 @@ const value = Option.unwrap(0)(option);
 // number | Promise<number>
 ```
 
-To force a single path, normalize with `await` inside an `async` function first.
+Await `option` to get an `Option<number>` in either case. Await `value` to get the unwrapped `number`.

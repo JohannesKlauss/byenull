@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/byenull-oxlint.svg)](https://www.npmjs.com/package/byenull-oxlint)
 [![license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/JohannesKlauss/byenull/blob/main/LICENSE)
 
-Oxlint plugin/preset for [byenull](https://www.npmjs.com/package/byenull). It enforces consistent usage of the `Option` and `O` namespaces across your codebase.
+This Oxlint plugin checks how you import and use [byenull](https://www.npmjs.com/package/byenull). It includes a preset that enables the recommended rules.
 
 ## Installation
 
@@ -46,9 +46,9 @@ export default defineConfig({
 
 ### `byenull/consistent-namespace`
 
-Enforces a single namespace when importing from `byenull`. `byenull` exports its API under two namespaces, `Option` and `O`. This rule keeps imports consistent so both never appear in the same codebase.
+Use this rule to require either `Option` or `O` in imports from `byenull`.
 
-Pass the accepted namespace as the rule's option (the second array element). Accepts `"Option"` (default) or `"O"`:
+The rule defaults to `"Option"`. To require `"O"`, set it as the second array element:
 
 ```ts
 rules: {
@@ -59,28 +59,28 @@ rules: {
 
 ```ts
 // "Option" (default)
-import { O } from "byenull"; // ❌ Use `Option` instead of `O` as the byenull namespace.
-import { Option } from "byenull"; // ✅
+import { O } from "byenull"; // Reported.
+import { Option } from "byenull"; // Accepted.
 
 // "O"
-import { Option } from "byenull"; // ❌
-import { O } from "byenull"; // ✅
+import { Option } from "byenull"; // Reported.
+import { O } from "byenull"; // Accepted.
 ```
 
-The rule is auto-fixable: it rewrites the import specifier and all of its usages.
+The fix renames the import and its references.
 
 ### `byenull/no-ambiguous-some-type`
 
-Disallows non-specific Some types (`unknown`, `any`, `object`, `{}`) as the value type of `Option`, `OptionAsync`, `OptionMaybeAsync`, or `Some`. Specify a concrete type instead.
+Specify a concrete value type for `Option`, `OptionAsync`, `OptionMaybeAsync`, and `Some`. The rule flags `unknown`, `any`, `object`, and `{}`.
 
 ```ts
 import { Option } from "byenull";
 
-type A = Option.Option<unknown>; // ❌ Specify a concrete Some type instead of `unknown`.
-type B = Option.Option<any>; // ❌
-type C = Option.Option<object>; // ❌
-type D = Option.Option<{}>; // ❌
-type E = Option.Option<User>; // ✅
+type A = Option.Option<unknown>; // Reported.
+type B = Option.Option<any>; // Reported.
+type C = Option.Option<object>; // Reported.
+type D = Option.Option<{}>; // Reported.
+type E = Option.Option<User>; // Accepted.
 ```
 
 ### `byenull/no-negated-type-guards`
@@ -91,12 +91,12 @@ Disallows negating `Option.isSome()` or `Option.isNone()`. Use the opposite guar
 import { Option } from "byenull";
 
 if (!Option.isSome(option)) {
-} // ❌ Use `Option.isNone(option)` instead.
+} // Reported.
 if (Option.isNone(option)) {
-} // ✅
+} // Accepted.
 ```
 
-The rule is auto-fixable: it replaces the negated guard with its counterpart.
+The fix replaces the negated guard with the opposite guard.
 
 ### `byenull/prefer-option-async`
 
@@ -105,11 +105,11 @@ Prefers `OptionAsync<T>` over `Promise<Option<T>>`.
 ```ts
 import { Option } from "byenull";
 
-type A = Promise<Option.Option<string>>; // ❌ Use `OptionAsync<T>` instead.
-type B = Option.OptionAsync<string>; // ✅
+type A = Promise<Option.Option<string>>; // Reported.
+type B = Option.OptionAsync<string>; // Accepted.
 ```
 
-The rule is auto-fixable: it rewrites the wrapped type.
+The fix replaces the wrapped type with `OptionAsync<T>`.
 
 ### `byenull/prefer-option-maybe-async`
 
@@ -118,11 +118,11 @@ Prefers `OptionMaybeAsync<T>` over a union of `Option<T> | OptionAsync<T>`.
 ```ts
 import { Option } from "byenull";
 
-type A = Option.Option<string> | Option.OptionAsync<string>; // ❌ Use `OptionMaybeAsync<T>` instead.
-type B = Option.OptionMaybeAsync<string>; // ✅
+type A = Option.Option<string> | Option.OptionAsync<string>; // Reported.
+type B = Option.OptionMaybeAsync<string>; // Accepted.
 ```
 
-The rule is auto-fixable: it collapses the union, preserving any additional union members.
+The fix replaces the Option types with `OptionMaybeAsync<T>` and keeps any other union members.
 
 ### `byenull/prefer-option-matchers`
 
@@ -131,19 +131,19 @@ Prefers the [byenull-testing](https://www.npmjs.com/package/byenull-testing) mat
 ```ts
 import { Option } from "byenull";
 
-expect(Option.isSome(option)).toBe(true); // ❌ Use `expect(option).toBeSome()`.
-assert(Option.isSome(option)); // ❌ Use `expect(option).toBeSome((value) => {})`.
-Option.unwrap(option); // ❌ Use `expect(option).toBeSome((value) => {})`.
+expect(Option.isSome(option)).toBe(true); // Use `expect(option).toBeSome()`.
+assert(Option.isSome(option)); // Use `expect(option).toBeSome((value) => {})`.
+Option.unwrap(option); // Use `expect(option).toBeSome((value) => {})`.
 
-expect(option).toBeSome(); // ✅
-expect(option).toBeNone(); // ✅
+expect(option).toBeSome(); // Accepted.
+expect(option).toBeNone(); // Accepted.
 ```
 
-The rule is auto-fixable and understands `.not`, `toBe(true|false)`, `toBeTruthy()`, and `toBeFalsy()` flips.
+The rule offers fixes for assertions that use `.not`, `toBe(true)`, `toBe(false)`, `toBeTruthy()`, or `toBeFalsy()`.
 
 ### Settings
 
-Customize which module names and namespaces are considered byenull imports via the `byenull` setting:
+Use the `byenull` setting to specify which module names and namespaces the rules check:
 
 ```ts
 import { defineConfig } from "oxlint";

@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/byenull-testing.svg)](https://www.npmjs.com/package/byenull-testing)
 [![license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/JohannesKlauss/byenull/blob/main/LICENSE)
 
-Custom test matchers for asserting [byenull](https://github.com/JohannesKlauss/byenull) Option values in Vitest and Jest.
+Use these Vitest and Jest matchers to check [byenull](https://github.com/JohannesKlauss/byenull) Options.
 
 ## Installation
 
@@ -13,7 +13,7 @@ pnpm add -D byenull-testing
 
 ## Setup
 
-Register the matchers in a setup file:
+Register the matchers in a setup file and add that file to your Vitest configuration:
 
 ```ts title="vitest.setup.ts"
 import { expect } from "vitest";

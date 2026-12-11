@@ -4,7 +4,7 @@ description: Transform values inside Options with map, including nullish normali
 
 # Mapping options
 
-`map` transforms the value inside an `Option`. It changes the value without adding another way for the pipeline to fail.
+Use `map` to apply a synchronous function to the value in `Some`.
 
 ## Transforming values with `map`
 
@@ -50,7 +50,7 @@ const displayName = Option.pipe(
 
 ## Mapping asynchronous Options
 
-`map` accepts an `OptionAsync`. It waits for the input and then runs its synchronous callback on the value:
+For an `OptionAsync` input, `map` waits for the Option and calls the callback if it receives `Some`:
 
 ```ts
 import { Option } from "byenull";
@@ -64,7 +64,7 @@ const name = await Option.pipe(
 // { type: 'Some', value: 'Keyboard' }
 ```
 
-Do not pass an `async` callback to `map`. The callback would return a Promise as an ordinary value, and `map` would not wait for the transformation. Use `andThen` with a callback that returns an `Option` or `OptionAsync` instead:
+`map` wraps a callback's Promise in `Some`. Use `andThen` with a callback that returns an `OptionAsync` to await an asynchronous transformation in a pipeline:
 
 ```ts
 import { Option } from "byenull";
@@ -81,11 +81,11 @@ const name = await Option.pipe(
 // { type: 'Some', value: 'Keyboard' }
 ```
 
-Here `andThen` runs the asynchronous lookup. The following `map` only formats the resolved product.
+Here `andThen` runs the asynchronous lookup and `map` formats the resolved product.
 
 ## Choosing between `map` and `andThen`
 
-Use `map` for a synchronous transformation. Use `andThen` when the callback is asynchronous and/or can return an absent value wrapped in Option. `andThen` uses that Option as the next pipeline value instead of nesting it, and a `None` skips its callback:
+Use `map` when your callback returns a plain value. Use `andThen` when it returns an `Option` or `OptionAsync`. Both skip the callback for `None`:
 
 ```ts
 import { Option } from "byenull";

@@ -1,14 +1,12 @@
 /**
- * Applies a sequence of functions to a value, from left to right.
- *
- * This utility enables function composition in a left-to-right manner.
- * It supports up to 25 chained functions from `A` through `Z`.
+ * Calls functions in argument order. Each function receives the previous result.
+ * The overloads provide types for up to 25 functions.
  *
  * @typeParam A - The initial input value type.
  * @typeParam B-Z - Intermediate and final function return types.
  *
  * @param value - The initial input value.
- * @param functions - Additional unary functions composing of the previous result.
+ * @param functions - Functions that each take the previous result.
  *
  * @returns The final result after applying all functions.
  *

@@ -1,7 +1,7 @@
 import type { NonNullableValue, Option } from "../option";
 
 /**
- * Type guard to check if a value is an {@link Option}.
+ * Checks the shape of an {@link Option}. For {@link Some}, it checks that the `value` property exists. It does not validate the payload.
  *
  * @typeParam T - The type of the value.
  * @param option - The value to check.

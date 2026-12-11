@@ -4,11 +4,11 @@ description: Run side effects such as logging at any step of a pipeline with ins
 
 # Inspecting options
 
-When a pipeline doesn't behave as expected, you want to see the value at each step. `inspect` and `inspectNone` let you run a side effect, such as logging, without affecting the `Option` that flows through the pipeline.
+Use `inspect` to log a `Some` value and `inspectNone` to log that a value is missing. Both return the original Option after the callback runs.
 
 ## Observing values with `inspect`
 
-For a `Some`, `inspect` calls the given function with the inner value, ignores its result, and returns the original `Option` unchanged. For a `None`, the function is not called:
+`inspect` calls its function with the value in `Some` and skips it for `None`:
 
 ```ts
 import { Option } from "byenull";
@@ -28,11 +28,11 @@ const missing = Option.pipe(
 // { type: 'None' }
 ```
 
-Unlike `map`, the callback does not produce the next pipeline value. It must return `void` or a `Promise<void>`, so the type checker keeps `inspect` focused on side effects.
+The callback can return `void` or `Promise<void>`.
 
 ## Observing `None` with `inspectNone`
 
-`inspectNone` is the counterpart of `inspect` for missing values. It calls the given function for a `None` and does nothing for a `Some`. The callback takes no parameters, because a `None` holds no value:
+`inspectNone` calls its function for `None` and skips it for `Some`. The callback takes no arguments:
 
 ```ts
 import { Option } from "byenull";
@@ -53,7 +53,7 @@ const found = Option.pipe(
 
 ## Tracing a pipeline
 
-Insert `inspect` between the steps you want to observe, and `inspectNone` at the end to log when a lookup came up empty:
+Put `inspect` after the user lookup and `inspectNone` after the avatar lookup:
 
 ```ts
 import { Option } from "byenull";
@@ -94,13 +94,11 @@ const missing = Option.pipe(
 // { type: 'None' }
 ```
 
-The second pipeline shows both callbacks in their natural roles: the user is found, so `inspect` logs the name, and the missing avatar leaves the pipeline at `None`, where `inspectNone` reports it.
+In the second pipeline, `inspect` logs the user name. The avatar lookup returns `None`, so `inspectNone` logs the miss.
 
-## Things to keep in mind
+## Wait for an asynchronous callback
 
-- **The callback result is ignored.** Whatever the callback does, the original `Option` is passed on. If a step should influence the pipeline, use [`andThen`](./chaining-options) with a callback that returns an Option instead.
-- **Async callbacks are awaited.** A callback that returns a `Promise` makes the step asynchronous: the pipeline waits for the side effect before continuing, and the step widens the pipeline type like any other async step. See [Mixing sync and async](../../how-to/writing-async-pipelines).
-- **Not only for debugging.** Placing `inspect` and `inspectNone` at the end of a pipeline is a simple way to act on the final outcome, such as printing the resolved value or logging that nothing was found.
+If the callback returns a Promise, the inspection step returns a Promise that resolves to the original Option after the callback completes. See [Mixing sync and async](../../how-to/writing-async-pipelines).
 
 ## References
 

@@ -4,13 +4,13 @@ import { isNone } from "./is-none";
 import { some } from "./some";
 
 /**
- * Applies a transformation function to the value of an {@link Option} or {@link OptionAsync}.
- * If the input is a {@link None}, it is returned unchanged.
+ * Calls the callback with the {@link Some} value and wraps the result with {@link some}.
+ * For {@link None}, it skips the callback and returns the input.
  *
  * @typeParam O - The input {@link Option} or {@link OptionAsync}.
  * @typeParam U - The transformed value type.
  *
- * @example Some Case
+ * @example Some input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -21,7 +21,7 @@ import { some } from "./some";
  * // { type: 'Some', value: 20 }
  * ```
  *
- * @example None Case (unchanged)
+ * @example None input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -32,7 +32,7 @@ import { some } from "./some";
  * // { type: 'None' }
  * ```
  *
- * @see {@link pipe} - It is recommended to use this function with the {@link pipe} function for better readability and composability.
+ * @see {@link pipe}
  *
  * @category Combinators
  */

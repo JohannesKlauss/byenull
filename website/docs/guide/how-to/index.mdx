@@ -1,22 +1,20 @@
 ---
-description: "Task-oriented guides for real-world byenull work: imports, nullish sources, async pipelines, Result conversion, and testing."
+description: Choose an import style, wrap nullable values, and use Options with schemas, Promises, Results, and test matchers.
 ---
 
 # How-to guides
 
-These guides solve specific, real-world tasks with byenull. Each one assumes you know the library's basics. If you don't, check out the [tutorial](../tutorial/index) first.
+## Working with Options
 
-## Working with the library
+- [Choose an import style](./importing-option)
+- [Handle nullish values](./handling-nullish-values)
 
-- [Choosing an Import Style](./importing-option): `Option` vs `O`, tree-shaking, and keeping a codebase consistent
-- [Handling Nullish Values](./handling-nullish-values): recipes for `find`, `Map.get`, DOM queries, environment variables, and third-party SDKs
+## Using Options with other APIs
 
-## Async and interop
-
-- [Integrate with Schema Libraries](./using-schema-options): parse Zod or Valibot fields into required Option-valued properties
-- [Mixing Sync and Async](./writing-async-pipelines): one pipeline, both worlds, one `await`
-- [Converting Between Option and Result](./converting-between-option-and-result): crossing the boundary to @praha/byethrow
+- [Integrate with schema libraries](./using-schema-options)
+- [Mix sync and async Options](./writing-async-pipelines)
+- [Convert between Option and Result](./converting-between-option-and-result)
 
 ## Testing
 
-- [Testing Options](./testing-options): the `toBeSome` / `toBeNone` matchers for Vitest and Jest
+- [Test Options with Vitest or Jest](./testing-options)

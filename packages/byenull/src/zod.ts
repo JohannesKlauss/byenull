@@ -2,21 +2,18 @@ import type { z } from "zod";
 import { some } from "./functions/some";
 
 /**
- * Creates a native Zod field with a required Option output.
- * Uses native `inner.nullish().transform(some)` composition. Ordinary missing,
- * undefined, and null inputs become None. Explicit inner defaults may run for
- * missing/undefined inputs and their output is wrapped; null retains native
- * nullish behavior. Inner processing follows Zod semantics, not a blanket bypass
- * guarantee. Parsed outputs are wrapped with `some`; nullish outputs become
- * None and existing Options remain nested.
+ * Wraps a Zod field so its output is a required Option.
+ * Missing, undefined, and null inputs normally produce None. An inner Zod
+ * default can run for a missing or undefined field. The wrapper passes the
+ * parsed value to `some`, so nullish outputs produce None and existing Options
+ * stay nested.
  *
- * Validation issues and callback exceptions retain Zod's native behavior.
- * Use `parseAsync` or `safeParseAsync` for async refinements and transforms.
- * An outer optional wrapper follows Zod semantics and can make output optional.
- * Deliberately Promise-valued payload schemas are not a supported contract.
+ * Zod handles validation issues and callback exceptions. Use `parseAsync` or
+ * `safeParseAsync` for async refinements and transforms. An outer optional
+ * wrapper can omit the field. The helper does not support Promise payloads.
  *
  * @param inner - The schema for a present value.
- * @returns A native schema producing Option of the non-nullish parsed output.
+ * @returns A Zod schema that returns an Option.
  * @example
  * ```ts
  * import { z } from "zod";

@@ -202,9 +202,7 @@ body {
   align-items: center;
   padding: 112px 0 122px;
 }
-.eyebrow,
-.section-label,
-.landing-rule {
+.eyebrow {
   font: 600 12px/1.4 var(--font-mono);
   letter-spacing: 0.12em;
   color: #8fa3ac;
@@ -346,23 +344,13 @@ section p:not(h1 p, h2 p, a p) {
   background: #80bd9a;
   margin-right: 8px;
 }
-.landing-rule {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  display: flex;
-  justify-content: space-between;
-  color: #708891;
-}
 .intro-grid {
+  border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 70px;
   padding: 80px 0 55px;
   align-items: end;
-}
-.section-label {
-  color: #f2797d;
-  margin-bottom: 20px;
 }
 .landing h2 {
   font-size: clamp(2rem, 3.4vw, 3.2rem);
@@ -411,6 +399,7 @@ section p:not(h1 p, h2 p, a p) {
   text-decoration: none;
 }
 .companion {
+  border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
@@ -569,11 +558,9 @@ html:not(.rp-dark):not(.dark) .landing h1 span,
 html:not(.rp-dark):not(.dark) .landing h2 span {
   color: #b6313a;
 }
-html:not(.rp-dark):not(.dark) .eyebrow,
-html:not(.rp-dark):not(.dark) .landing-rule {
+html:not(.rp-dark):not(.dark) .eyebrow {
   color: #64777e;
 }
-html:not(.rp-dark):not(.dark) .section-label,
 html:not(.rp-dark):not(.dark) .feature-icon {
   color: #a82d37;
 }

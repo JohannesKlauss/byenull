@@ -1,10 +1,7 @@
 /**
- * Re-exports core Option-handling utilities under two convenient namespaces:
+ * Exports the Option types and functions. You can also import them as {@link O}.
  *
- * - `Option`: Verbose and explicit usage
- * - `O`: Shorthand alias for more concise code
- *
- * @example Basic Usage
+ * @example Using Option
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -23,7 +20,7 @@
  * }
  * ```
  *
- * @example Shorthand Usage
+ * @example Using O
  * ```ts
  * import { O } from 'byenull';
  *
@@ -45,6 +42,6 @@
 export * as Option from "./exports";
 
 /**
- * Shorthand alias for {@link Option}.
+ * Alias for {@link Option}.
  */
 export * as O from "./exports";

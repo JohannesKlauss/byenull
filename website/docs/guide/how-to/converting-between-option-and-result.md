@@ -1,10 +1,10 @@
 ---
-description: "How to cross the boundary between byenull Options and @praha/byethrow Results: convert absence into a Failure with toResult, and drop the error with fromResult."
+description: Use toResult to supply an error for None and fromResult to discard a Failure error.
 ---
 
 # How to convert between Option and Result
 
-To move a value between code that treats "no value" as absence (byenull) and code that treats it as failure ([@praha/byethrow](https://praha-inc.github.io/byethrow/)), convert at the boundary. `toResult` turns a `None` into a `Failure` you define, while `fromResult` turns any `Failure` into a `None`.
+Use these conversions when code returning a byenull Option calls code that expects a [byethrow Result](https://praha-inc.github.io/byethrow/), or the other way around.
 
 ## Convert an Option into a Result
 
@@ -36,7 +36,7 @@ const result = Option.pipe(option, Option.toResult(new Error("User not found for
 
 ## Convert a Result into an Option
 
-To get an `Option` back from a `Result`, use `fromResult`. A `Failure` becomes a plain `None`, and the error is discarded:
+`fromResult` wraps a `Success` value with `some`. It returns `None` for a nullish value or a `Failure` and discards any error:
 
 ```ts
 import { Option } from "byenull";
@@ -49,7 +49,7 @@ const option = Option.fromResult(result);
 // Some<User> or None
 ```
 
-If the error carries information you still need, recover it with byethrow first and convert the outcome:
+If you need the error to decide how to recover, handle it with byethrow before converting:
 
 ```ts
 import { Option } from "byenull";
@@ -70,7 +70,7 @@ const option = Option.fromResult(
 
 ## Convert asynchronous values
 
-Both converters handle `OptionAsync` and `ResultAsync` the same way, and the result is asynchronous:
+`toResult` returns a `ResultAsync` for an `OptionAsync`. `fromResult` returns an `OptionAsync` for a `ResultAsync`:
 
 ```ts
 import { Option } from "byenull";
@@ -83,8 +83,6 @@ const option = await Option.fromResult(Promise.resolve(Result.succeed(2)));
 // { type: 'Some', value: 2 }
 ```
 
-## Where to convert from one to another
+## Choose where to convert
 
-To keep conversions rare, apply the rule of thumb: convert where the meaning changes. Looking up a user with an `Option` can be fine if you can work with a nullable value. If "user not found" becomes an error in your system, convert to a `Result` or use a Result in the first place. For the reasoning behind the split, see [Option vs Result](../explanation/option-vs-result).
-
-In general conversions _from_ Result happen more often than conversions _to_ Result. If you find yourself converting from Result to Option a lot, your system is probably silently dropping relevant errors.
+A user lookup can return an Option when a miss is an ordinary outcome. If authentication requires the user to exist, convert the miss to a Result with an authentication error. See [Option vs Result](../explanation/option-vs-result).

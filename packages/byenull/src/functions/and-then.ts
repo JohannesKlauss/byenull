@@ -3,13 +3,12 @@ import type { InferSome, Option, OptionFor, OptionMaybeAsync } from "../option";
 import { isNone } from "./is-none";
 
 /**
- * Chains the next computation using the value of an {@link Option} or {@link OptionAsync}.
- * If the input is a {@link None}, it is returned unchanged.
- * Otherwise, the provided function is called, and its result is returned as-is.
+ * Calls the callback with the {@link Some} value and returns the callback's Option.
+ * For {@link None}, it skips the callback and returns the input.
  *
  * @typeParam F - The function type to chain.
  *
- * @example Some Case
+ * @example Some input
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -20,7 +19,7 @@ import { isNone } from "./is-none";
  * // { type: 'Some', value: 4 }
  * ```
  *
- * @example None Case (fn is never called)
+ * @example None input skips the callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -31,7 +30,7 @@ import { isNone } from "./is-none";
  * // { type: 'None' }
  * ```
  *
- * @example Asynchronous Case
+ * @example Asynchronous callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -48,7 +47,7 @@ import { isNone } from "./is-none";
  * // { type: 'Some', value: User }
  * ```
  *
- * @see {@link pipe} - It is recommended to use this function with the {@link pipe} function for better readability and composability.
+ * @see {@link pipe}
  *
  * @category Combinators
  */

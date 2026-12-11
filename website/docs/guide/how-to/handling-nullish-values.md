@@ -1,14 +1,14 @@
 ---
-description: "Recipes for turning nullish-returning APIs into Options that compose: Array.find, Map.get, DOM queries, environment variables, and third-party SDKs."
+description: Wrap nullable lookups and API responses with some, fn, or maybe.
 ---
 
 # How to handle nullish values
 
-To make a nullable lookup type-safe, convert its result into an `Option` at the source, then compose from there. This guide collects the patterns for the nullish values you'll often meet in real code.
+Convert `null` and `undefined` into `None` before passing a lookup result to a pipeline. Use `some` for an existing value, `fn` for a reusable function, or `maybe` to run a lookup once.
 
 ## Turn `Array.find` into an Option
 
-`find` returns `undefined` when nothing matches. To work with the result type-safely, wrap the lookup with `fn`:
+`find` returns `undefined` when nothing matches. Wrap the lookup with `fn` so a miss returns `None`:
 
 ```ts
 import { Option } from "byenull";
@@ -28,11 +28,11 @@ const nobody = findUser("u404", users);
 // { type: 'None' }
 ```
 
-To keep chaining, see [pipe basics](../tutorial/transforming/pipe-basics).
+To use the wrapped lookup in a pipeline, see [Pipe basics](../tutorial/transforming/pipe-basics).
 
 ## Read from a `Map` with `some`
 
-`Map.get` returns `V | undefined`. Pass the result straight through `some`, which normalizes `undefined` into a `None`:
+`Map.get` returns `V | undefined`. Pass the result to `some` to turn `undefined` into `None`:
 
 ```ts
 import { Option } from "byenull";
@@ -54,9 +54,9 @@ const main = Option.maybe(() => document.querySelector("main"));
 // Some<HTMLElement> or None
 ```
 
-## Read environment variables safely
+## Read an environment variable
 
-`process.env` values are `string | undefined`. To handle a missing variable without a null check, wrap the read:
+`process.env` values are `string | undefined`. Wrap the read in `some` to get `None` if the variable is missing:
 
 ```ts
 // @types: node
@@ -68,9 +68,9 @@ const apiUrl = Option.pipe(
 );
 ```
 
-## Absorb nullish values from a third-party SDK
+## Wrap a third-party lookup
 
-If a library returns `null` for "not found" instead of throwing, wrap the call with `fn` and the nullish result becomes a `None`:
+Wrap a library function with `fn` when it returns `null` for "not found":
 
 ```ts
 declare function getFeatureFlag(key: string): boolean | null;
@@ -99,9 +99,9 @@ const user = await fetchUser("u1");
 // Some<User>, or None when the request fails or the API returns null
 ```
 
-## When the source throws instead of returning nullish
+## Handle a synchronous exception
 
-`fn` and `maybe` convert nullish return values and rejected promises. A synchronous throw propagates to the caller. To absorb a throwing API such as `JSON.parse`, convert the throw into a nullish value yourself:
+`fn` and `maybe` convert nullish return values and rejected promises. A synchronous throw propagates to the caller. To treat an exception from `JSON.parse` as absence, catch it and return a nullish value:
 
 ```ts
 import { Option } from "byenull";
@@ -121,4 +121,4 @@ const broken = parseJson("not json");
 // { type: 'None' }
 ```
 
-If the operation can meaningfully fail with an error worth keeping, model it as a `Result` with [@praha/byethrow](https://praha-inc.github.io/byethrow/) instead. See [converting between Option and Result](./converting-between-option-and-result) for how.
+If the caller needs the error, return a `Result` from [`@praha/byethrow`](https://praha-inc.github.io/byethrow/). See [Converting between Option and Result](./converting-between-option-and-result).

@@ -2,7 +2,7 @@
 description: "Integrate byenull into Zod or Valibot schemas and use parsed fields as Options."
 ---
 
-# Integrate with Schema Libraries
+# Integrate with schema libraries
 
 Wrap selected fields with `option` to receive byenull Options when you parse an object. Follow the [Zod steps](#use-zod) or [Valibot steps](#use-valibot) for your library.
 
@@ -16,7 +16,7 @@ pnpm add byenull @praha/byethrow zod@^4.6.7
 
 ### 2. Wrap the fields you want as Options
 
-Import `option` from `byenull/zod` and wrap each field's existing schema. Leave other fields unchanged.
+Import `option` from `byenull/zod` and wrap the field's schema.
 
 ```ts
 import { z } from "zod";
@@ -28,11 +28,11 @@ const User = z.object({
 });
 ```
 
-You do not need to add `.optional()` or `.nullable()` to the wrapped field. A missing nickname, `undefined`, or `null` becomes None; a valid string becomes Some.
+`option` accepts omitted fields, `undefined`, and `null` and returns `None`. A valid string becomes `Some`.
 
 ### 3. Parse the object and use the Option
 
-Parse with Zod as usual, then use byenull's `Option` functions on the result.
+Parse the object with Zod, then pass the nickname to `Option.unwrap`.
 
 ```ts
 import { z } from "zod";
@@ -57,7 +57,7 @@ Invalid values still fail Zod validation. Use `safeParse` instead of `parse` if 
 
 ### Supply a default nickname
 
-Put a Zod default inside `option` when you want a fallback for a missing or undefined field. In this recipe, null still produces None.
+Put a Zod default inside `option` when you want a fallback for a missing or undefined field. In this example, `null` produces `None`.
 
 ```ts
 import { z } from "zod";
@@ -101,7 +101,7 @@ pnpm add byenull @praha/byethrow valibot@^1.5.0
 
 ### 2. Wrap fields and parse the object
 
-Import `option` from `byenull/valibot`, wrap the fields you want as Options, and parse with Valibot. Missing, undefined, or null nicknames become None; valid strings become Some.
+Import `option` from `byenull/valibot` and wrap the nickname schema before parsing. An omitted nickname, `undefined`, or `null` becomes `None`. A valid string becomes `Some`.
 
 ```ts
 import * as v from "valibot";
@@ -126,7 +126,7 @@ Invalid values still fail Valibot validation. Use `v.safeParse` if you want to h
 
 ### Supply a display fallback
 
-Use `Option.unwrap` after parsing when you want a fallback for a missing nickname. Unlike the Zod default recipe, Valibot's nullish wrapper skips inner defaults for missing, undefined, and null inputs.
+Use `Option.unwrap` after parsing when you want a fallback for a missing nickname. Valibot's nullish wrapper skips inner defaults for omitted fields, `undefined`, and `null`.
 
 ```ts
 import * as v from "valibot";
@@ -141,7 +141,7 @@ const nickname = Option.pipe(user.nickname, Option.unwrap("Guest"));
 
 ### Parse an async schema
 
-For async fields, use `v.objectAsync` and `v.parseAsync` (or `v.safeParseAsync`). Keep the same `option` helper; synchronous fields can still use `v.object` and `v.parse`.
+Use `option` with both kinds of schema. For async fields, use `v.objectAsync` and parse with `v.parseAsync` or `v.safeParseAsync`. For sync fields, use `v.object` and `v.parse`.
 
 ```ts
 import * as v from "valibot";
@@ -160,6 +160,6 @@ const user = await v.parseAsync(User, { nickname: "Ada" });
 // { nickname: { type: "Some", value: "ADA" } }
 ```
 
-Wrap the field directly rather than adding an outer optional wrapper if you want the output to always contain an Option. The recipes use the tested versions Zod 4.6.7 and Valibot 1.5.0 as their minimums.
+Wrap the field directly to guarantee an Option in the output. An outer optional wrapper can omit the field. The recipes use the tested versions Zod 4.6.7 and Valibot 1.5.0 as their minimums.
 
 See the [Zod API](../../api/zod/functions/option) or [Valibot API](../../api/valibot/functions/option) for helper signatures, and [unwrapping Options](../tutorial/resolving/unwrapping-options) for more ways to use the parsed fields.

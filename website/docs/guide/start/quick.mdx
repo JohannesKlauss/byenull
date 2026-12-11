@@ -1,10 +1,8 @@
 ---
-description: "Install byenull and learn the core workflow: create Options with some and none, wrap nullable lookups with fn, compose steps with pipe, map, and andThen, recover with orElse, and handle async lookups."
+description: Install byenull, wrap a user lookup, and provide a fallback in an Option pipeline.
 ---
 
 # Quick start
-
-This guide walks us through the core workflow of byenull in a few minutes.
 
 ## Installation
 
@@ -19,8 +17,7 @@ npm install byenull
 
 ## Your first Option
 
-An `Option` is either a **Some** that holds a value, or a **None** that holds nothing.
-Create them with `Option.some` and `Option.none`, and return them instead of `null` or `undefined`:
+Use `Option.some` to wrap a value in `Some` and `Option.none` to represent a missing value:
 
 ```ts
 import { Option } from "byenull";
@@ -42,8 +39,7 @@ findUser("u999", users);
 // { type: 'None' }
 ```
 
-To read the value, first check which variant we have with `Option.isSome`.
-TypeScript then knows whether `value` is available:
+Check the Option with `Option.isSome`. TypeScript lets you read `value` in the `Some` branch:
 
 ```ts
 import { Option } from "byenull";
@@ -64,8 +60,7 @@ if (Option.isSome(user)) {
 
 ## Wrapping nullable lookups
 
-Existing code returns `null` or `undefined` all the time: `find`, `Map.get`, DOM queries.
-`Option.fn` wraps such a function so that it returns an Option instead:
+`Array.find` and `Map.get` return `undefined` for a miss. DOM queries such as `querySelector` return `null`. Use `Option.fn` to wrap a lookup and return `None` for either nullish value:
 
 ```ts
 import { Option } from "byenull";
@@ -87,8 +82,7 @@ findUser("u999", users);
 
 ## Composing steps with `pipe`
 
-`Option.pipe` passes a value through a series of steps from top to bottom.
-Use `Option.andThen` for steps that can come up empty and return an Option, and `Option.map` for steps that simply transform the value:
+`Option.pipe` passes each result to the next function. Use `Option.andThen` for a step that returns an Option. Use `Option.map` for a step that returns a plain value:
 
 ```ts
 import { Option } from "byenull";
@@ -118,8 +112,7 @@ const article = Option.pipe(
 // { type: 'Some', value: 'Hello Options' }
 ```
 
-As soon as a step comes up empty, the remaining steps are skipped and the `None` is passed straight to the end of the pipeline.
-We don't need to check for absence after every step.
+`andThen` and `map` pass a `None` through without calling their callbacks.
 
 ## Recovering from an empty result
 
@@ -139,8 +132,7 @@ const title = Option.pipe(
 
 ## Working with async operations
 
-Async functions work with exactly the same API.
-When any step returns a `Promise`, the whole pipeline becomes asynchronous, so we just `await` the result:
+Wrap the asynchronous lookup with `Option.fn` and call it in `andThen`. The following `map` waits for that result. Await the pipeline to get the final Option:
 
 ```ts
 import { Option } from "byenull";
@@ -167,6 +159,6 @@ const avatarUrl = await Option.pipe(
 
 ## Next steps
 
-- [Tutorial](../tutorial/basics/option-type): every function in depth, step by step
-- [How-to guides](../how-to/importing-option): recipes for real-world tasks
-- [API Reference](/api/modules/Option): look up any signature
+- [Tutorial](../tutorial/basics/option-type)
+- [How-to guides](../how-to/index)
+- [API reference](/api/modules/Option)

@@ -19,12 +19,10 @@ export type ToBeSome<O, T> = (
 /**
  * Asserts that the received value is a `Some`.
  *
- * When the match passes, the optional callback is called with the value of
- * the `Some` — the type of the callback parameter is inferred from the
- * received `Option`.
+ * If the assertion passes, the matcher calls the optional callback with the `Some` value.
+ * TypeScript infers the callback parameter type from the received `Option`.
  *
- * Do not combine this matcher with `.not`; use `toBeNone` to match on a
- * `None` instead.
+ * Use `toBeNone` to assert `None`. An assertion with `.not` always fails.
  *
  * @param received - The value to check.
  * @param callback - An optional assertion callback for the `Some` value.

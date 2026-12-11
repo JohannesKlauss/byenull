@@ -8,11 +8,12 @@ import { some } from "./some";
  * Converts a Result from
  * {@link https://github.com/praha-inc/byethrow | @praha/byethrow} into an
  * {@link Option} or {@link OptionAsync}.
- * A `Success` becomes a {@link Some}; a `Failure` becomes a {@link None}, discarding the error.
+ * Wraps a `Success` value with {@link some}. Returns {@link None} for a nullish value or a `Failure`.
+ * Discards the error from a `Failure`.
  *
  * @typeParam T - The success value type.
  *
- * @example Success Case
+ * @example Success input
  * ```ts
  * import { Option } from 'byenull';
  * import { Result } from '@praha/byethrow';
@@ -21,7 +22,7 @@ import { some } from "./some";
  * // { type: 'Some', value: 2 }
  * ```
  *
- * @example Failure Case
+ * @example Failure input
  * ```ts
  * import { Option } from 'byenull';
  * import { Result } from '@praha/byethrow';

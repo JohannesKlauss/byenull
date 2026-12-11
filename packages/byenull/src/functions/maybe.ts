@@ -4,14 +4,13 @@ import { none } from "./none";
 import { some } from "./some";
 
 /**
- * Executes a function and wraps its result in an {@link Option} or {@link OptionAsync}.
+ * Calls a function with no arguments and wraps its result in an {@link Option} or {@link OptionAsync}.
  *
- * Nullish values and Promise rejections produce {@link None}; synchronous throws are not captured.
+ * Nullish return values and Promise rejections produce {@link None}. Synchronous throws propagate.
  *
  * @typeParam F - The function type to execute.
- * @returns An {@link Option} or {@link OptionAsync} wrapping the function's return value.
  *
- * @example Synchronous Thunk
+ * @example Synchronous callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -19,7 +18,7 @@ import { some } from "./some";
  * // { type: 'Some', value: HTMLElement } or { type: 'None' }
  * ```
  *
- * @example Asynchronous Thunk
+ * @example Asynchronous callback
  * ```ts
  * import { Option } from 'byenull';
  *
@@ -31,7 +30,7 @@ import { some } from "./some";
  * // { type: 'Some', value: Config }
  * ```
  *
- * @see {@link fn} - For wrapping functions that take parameters.
+ * @see {@link Option.fn | fn} - Create a reusable wrapper that accepts arguments.
  *
  * @category Creators
  */

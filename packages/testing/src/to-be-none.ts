@@ -13,8 +13,7 @@ export type ToBeNone<O> = () => O;
 /**
  * Asserts that the received value is a `None`.
  *
- * Do not combine this matcher with `.not`; use `toBeSome` to match on a
- * `Some` instead.
+ * Use `toBeSome` to assert `Some`. An assertion with `.not` always fails.
  *
  * @param received - The value to check.
  *

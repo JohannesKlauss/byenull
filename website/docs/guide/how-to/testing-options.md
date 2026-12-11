@@ -1,10 +1,10 @@
 ---
-description: "Assert Options in Vitest and Jest with the byenull-testing matchers toBeSome and toBeNone: setup, typed value callbacks, and the .not caveat."
+description: Set up toBeSome and toBeNone in Vitest or Jest and assert on the value inside Some.
 ---
 
 # How to test Options
 
-To assert `Option` values without unwrapping them by hand, install `byenull-testing` and register its matchers. `toBeSome` and `toBeNone` read better than `toEqual`, and their failure messages show the received value.
+Register `toBeSome` and `toBeNone` from `byenull-testing` to check Options in Vitest or Jest. When an assertion fails, the matcher shows the received value.
 
 ## Install the package
 
@@ -88,7 +88,7 @@ test("finds the user", () => {
 });
 ```
 
-The callback only runs when the value is a `Some`. A `None` fails the matcher and the callback is skipped.
+The matcher calls the callback only for `Some`. A `None` fails the assertion.
 
 ## Assert a None
 
@@ -116,4 +116,4 @@ test("finds no user", () => {
 
 ## Do not combine the matchers with `.not`
 
-`.not.toBeSome` and `.not.toBeNone` always pass. The matchers are built so that negation is pointless. To assert the opposite outcome, use the other matcher: `toBeSome` for presence, `toBeNone` for absence.
+`.not.toBeSome` and `.not.toBeNone` always fail. Use `toBeSome` to assert presence and `toBeNone` to assert absence.

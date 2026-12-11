@@ -1,7 +1,7 @@
 import type { Option } from "../option";
 
 /**
- * Creates a {@link None}: an `Option` that holds no value.
+ * Creates a {@link None}.
  *
  * @returns A `None`.
  *

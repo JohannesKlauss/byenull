@@ -49,7 +49,7 @@ export type None = {
 export type Option<T> = Some<T> | None;
 
 /**
- * An asynchronous variant of {@link Option}, wrapped in a `Promise`.
+ * A Promise that resolves to an {@link Option}.
  *
  * @typeParam T - The type of the {@link Some} value.
  *
@@ -58,7 +58,7 @@ export type Option<T> = Some<T> | None;
 export type OptionAsync<T> = Promise<Option<T>>;
 
 /**
- * An option that may be either synchronous or asynchronous.
+ * An {@link Option} or a Promise of an Option.
  *
  * @typeParam T - The type of the {@link Some} value.
  *
@@ -67,7 +67,7 @@ export type OptionAsync<T> = Promise<Option<T>>;
 export type OptionMaybeAsync<T> = Option<T> | Promise<Option<T>>;
 
 /**
- * Resolves to the appropriate Option type (sync or async) based on the input type.
+ * Selects {@link OptionAsync} when the input type includes a Promise. Otherwise it selects {@link Option}.
  *
  * @typeParam O - The reference type to inspect for a Promise.
  * @typeParam T - The type of the {@link Some} value.
